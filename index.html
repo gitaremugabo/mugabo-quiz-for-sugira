@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz for Sugira Ghislaine</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f4f7fb, #e8efff);
+      color: #222;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f3c88;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .info-box {
+      flex: 1;
+      min-width: 220px;
+      background: #f6f9ff;
+      border: 1px solid #d9e4ff;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .score-box {
+      color: #0a7a3d;
+    }
+
+    .progress-box {
+      color: #1f3c88;
+    }
+
+    .question-box {
+      margin-top: 10px;
+    }
+
+    .question-number {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .question {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #e9eefc;
+      color: #222;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .answers button:hover {
+      background: #d9e4ff;
+      transform: translateY(-1px);
+    }
+
+    .answers button:disabled {
+      cursor: not-allowed;
+      opacity: 0.95;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      font-size: 21px;
+      font-weight: bold;
+      text-align: center;
+      min-height: 30px;
+    }
+
+    .correct {
+      color: #0a7a3d;
+    }
+
+    .incorrect {
+      color: #c62828;
+    }
+
+    .correct-answer-note {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 15px;
+      color: #555;
+      min-height: 20px;
+    }
+
+    .next-btn,
+    .restart-btn {
+      margin: 25px auto 0;
+      display: block;
+      padding: 13px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #1f3c88;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .next-btn:hover,
+    .restart-btn:hover {
+      background: #16306d;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 20px 0 5px;
+    }
+
+    .final-message {
+      font-size: 28px;
+      color: #1f3c88;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .final-score {
+      font-size: 24px;
+      color: #0a7a3d;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .summary {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .note {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #777;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .question {
+        font-size: 20px;
+      }
+
+      .info-box {
+        font-size: 16px;
+      }
+
+      .answers button {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz for Sugira Ghislaine</h1>
+    <div class="subtitle">Answer correctly to earn +500 RWF. A wrong answer gives -500 RWF.</div>
+
+    <div class="top-bar">
+      <div class="info-box score-box">Total: <span id="score">0</span> RWF</div>
+      <div class="info-box progress-box">Progress: <span id="progress">1</span>/8</div>
+    </div>
+
+    <div id="quiz-box" class="question-box">
+      <div class="question-number" id="question-number">Question 1</div>
+      <div class="question" id="question-text"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="correct-answer-note" id="correct-answer-note"></div>
+      <button id="next-btn" class="next-btn hidden">Next Question</button>
+    </div>
+
+    <div id="result-box" class="result-box hidden">
+      <div class="final-message">Quiz Finished!</div>
+      <div class="final-score">Final Total: <span id="final-score">0</span> RWF</div>
+      <div class="summary" id="summary"></div>
+      <button id="restart-btn" class="restart-btn">Restart Quiz</button>
+    </div>
+
+    <div class="note">
+      Your total updates after every answer.
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "In the Mugabe family, who do you think is older?",
+        answers: ["Mugabe", "Charlotte", "They are the same age"],
+        correct: "Charlotte"
+      },
+      {
+        question: "Who do you think likes you the most in our family?",
+        answers: ["Gashemeza", "Gipendo", "Museveni"],
+        correct: "Museveni"
+      },
+      {
+        question: "On a long flight, who do you think I would choose to travel with?",
+        answers: ["Manzi", "Mugisha", "Shema"],
+        correct: "Shema"
+      },
+      {
+        question: "Which family was the first to settle in Kijote?",
+        answers: ["Fam Gitare", "Fam Tegera", "Fam Kan"],
+        correct: "Fam Tegera"
+      },
+      {
+        question: "If I were to spend the whole Sylvester with the Tegera family and end up sitting with Delice’s sisters, how do you think I would behave that night?",
+        answers: [
+          "Stay with them and play any game of their choice",
+          "Stay with them but be selective about the games I play with them",
+          "Stay with them but drink a lot of water to avoid the games, as I would be busy peeing"
+        ],
+        correct: "Stay with them but drink a lot of water to avoid the games, as I would be busy peeing"
+      },
+      {
+        question: "If I were to spend the whole Sylvester with the Tegera family and end up with Trésor and Julien, how do you think I would behave that night?",
+        answers: [
+          "Stay with them but be selective about the topics I engage in",
+          "Stay with them and engage in any topic of their choice",
+          "Stay with them and engage in any topic of their choice, while avoiding drinking too much water so I don’t have to keep going to pee and miss moments"
+        ],
+        correct: "Stay with them and engage in any topic of their choice, while avoiding drinking too much water so I don’t have to keep going to pee and miss moments"
+      },
+      {
+        question: "Who is more loved by many people in the Tegera family?",
+        answers: ["Gizo", "You", "Julien"],
+        correct: "Gizo"
+      },
+      {
+        question: "What is my favorite profession?",
+        answers: ["Teacher", "Engineer", "Financial field"],
+        correct: "Teacher"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    const questionNumber = document.getElementById("question-number");
+    const questionText = document.getElementById("question-text");
+    const answersBox = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const correctAnswerNote = document.getElementById("correct-answer-note");
+    const scoreDisplay = document.getElementById("score");
+    const progressDisplay = document.getElementById("progress");
+    const nextBtn = document.getElementById("next-btn");
+    const quizBox = document.getElementById("quiz-box");
+    const resultBox = document.getElementById("result-box");
+    const finalScore = document.getElementById("final-score");
+    const summary = document.getElementById("summary");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionNumber.textContent = `Question ${currentQuestion + 1}`;
+      questionText.textContent = q.question;
+      progressDisplay.textContent = `${currentQuestion + 1}`;
+      answersBox.innerHTML = "";
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      correctAnswerNote.textContent = "";
+      nextBtn.classList.add("hidden");
+
+      q.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.onclick = () => checkAnswer(answer);
+        answersBox.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[currentQuestion];
+      const buttons = answersBox.querySelectorAll("button");
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.textContent === q.correct) {
+          btn.style.backgroundColor = "#c8f7d2";
+        }
+
+        if (btn.textContent === selected && selected !== q.correct) {
+          btn.style.backgroundColor = "#ffd6d6";
+        }
+      });
+
+      if (selected === q.correct) {
+        score += 500;
+        correctCount++;
+        feedback.textContent = "Correct! +500 RWF";
+        feedback.classList.add("correct");
+      } else {
+        score -= 500;
+        wrongCount++;
+        feedback.textContent = "Incorrect! -500 RWF";
+        feedback.classList.add("incorrect");
+        correctAnswerNote.textContent = `Correct answer: ${q.correct}`;
+      }
+
+      scoreDisplay.textContent = score;
+      nextBtn.classList.remove("hidden");
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      quizBox.classList.add("hidden");
+      resultBox.classList.remove("hidden");
+      finalScore.textContent = score;
+      summary.textContent = `You got ${correctCount} correct and ${wrongCount} wrong out of ${questions.length} questions.`;
+    }
+
+    restartBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      scoreDisplay.textContent = score;
+      progressDisplay.textContent = "1";
+      resultBox.classList.add("hidden");
+      quizBox.classList.remove("hidden");
+      loadQuestion();
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
